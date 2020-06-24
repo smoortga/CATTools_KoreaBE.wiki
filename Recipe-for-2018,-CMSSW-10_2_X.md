@@ -1,6 +1,8 @@
 ### 2018 recipe, CMSSW 10_2_X
 
+(still uses slc6 architecture)
 ```
+SCRAM_ARCH=slc6_amd64_gcc700; export SCRAM_ARCH
 cmsrel CMSSW_10_2_20
 cd CMSSW_10_2_20/src
 cmsenv
