@@ -13,9 +13,9 @@ cd -
 git cms-addpkg EgammaAnalysis/ElectronTools
 rm EgammaAnalysis/ElectronTools/data -rf
 git clone git@github.com:cms-data/EgammaAnalysis-ElectronTools.git EgammaAnalysis/ElectronTools/data
-git clone git@github.com:vallot/CATTools.git
-cd CATTools
-git checkout cat10x
+git clone https://github.com/smoortga/CATTools_KoreaBE.git CATTools_KoreaBE
+cd CATTools_KoreaBE
+git checkout master
 git submodule init
 git submodule update
 cd CommonTools/scripts
@@ -50,9 +50,9 @@ cd -
 git cms-addpkg EgammaAnalysis/ElectronTools
 rm EgammaAnalysis/ElectronTools/data -rf
 git clone git@github.com:cms-data/EgammaAnalysis-ElectronTools.git EgammaAnalysis/ElectronTools/data
-git clone git@github.com:vallot/CATTools.git
-cd CATTools
-git checkout cat10x
+git clone https://github.com/smoortga/CATTools_KoreaBE.git CATTools_KoreaBE
+cd CATTools_KoreaBE
+git checkout master
 git submodule init
 git submodule update
 cd CommonTools/scripts
@@ -73,95 +73,3 @@ cmsRun PAT2CAT_cfg.py
 Don't forget to apply different GT for RunA~C (ReReco) and RunD (PromptReco).
 
 
-### V10_2
-
-```
-scram project -n V10_2 CMSSW_10_2_15_patch2
-cd V10_2/src
-cmsenv
-git cms-addpkg PhysicsTools/PatAlgos
-git cms-addpkg RecoMET/METFilters
-git cms-merge-topic cms-egamma:EgammaPostRecoTools
-git cms-addpkg EgammaAnalysis/ElectronTools
-rm EgammaAnalysis/ElectronTools/data -rf
-git clone git@github.com:cms-egamma/EgammaAnalysis-ElectronTools.git EgammaAnalysis/ElectronTools/data
-cd EgammaAnalysis/ElectronTools/data
-git checkout ScalesSmearing2018_Dev
-cd -
-git cms-merge-topic cms-egamma:EgammaPostRecoTools_dev
-git clone git@github.com:vallot/CATTools.git
-cd CATTools
-git checkout cat10x
-git submodule init
-git submodule update
-cd CommonTools/scripts
-git checkout 4257c82b63a2ac274199f3dc79c809409dc0ddfe
-
-cd ../../..
-scram b -j10
-cd CATTools/CatProducer/prod
-cmsRun PAT2CAT_cfg.py
-```
-**For production**
-```
-./submitCrab3.py -n V10_2 -i mcsamples.txt -s
-./submitCrab3.py -n V10_2 -i datasamples.txt -s
-```
-Don't forget to apply different GT for RunA~C (ReReco) and RunD (PromptReco).
-
-### V10_1
-
-```
-scram project -n V10_1 CMSSW_10_2_12
-cd V10_1/src
-cmsenv
-git cms-addpkg PhysicsTools/PatAlgos
-git clone git@github.com:vallot/CATTools.git
-cd CATTools
-git checkout cat10x
-git submodule init
-git submodule update
-cd CommonTools/scripts
-git checkout master
-
-cd ../../..
-scram b -j10
-cd CATTools/CatProducer/prod
-cmsRun PAT2CAT_cfg.py
-```
-**For production**
-```
-./submitCrab3.py -n V10_1 -i mcsamples.txt -s
-./submitCrab3.py -n V10_1 -i datasamples.txt -s
-```
-Don't forget to apply different GT for RunA~C (ReReco) and RunD (PromptReco).
-
-**Features**
-* Moriond19 recipe (SF, ID, JEC, JER)
-
-### V10_0
-
-```
-cmsrel CMSSW_10_2_11
-cd CMSSW_10_2_11/src
-cmsenv
-git cms-addpkg PhysicsTools/PatAlgos
-git clone git@github.com:vallot/CATTools.git
-cd CATTools
-git checkout cat10x
-git submodule init
-git submodule update
-cd CommonTools/scripts
-git checkout master
-
-cd ../../..
-scram b -j10
-cd CATTools/CatProducer/prod
-cmsRun PAT2CAT_cfg.py
-```
-**For production**
-```
-./submitCrab3.py -n V10_0 -i mcsamples.txt -s
-./submitCrab3.py -n V10_0 -i datasamples.txt -s
-```
-Don't forget to apply different GT for RunA~C (ReReco) and RunD (PromptReco).
