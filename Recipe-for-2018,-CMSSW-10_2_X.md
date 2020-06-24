@@ -25,7 +25,7 @@ git checkout -t for_cat/cat_stable
 
 cd ../../..
 scram b -j10
-cd CATTools/CatProducer/prod
+cd CATTools_KoreaBE/CatProducer/prod
 cmsRun PAT2CAT_cfg.py
 ```
 **For production**
@@ -62,7 +62,7 @@ git checkout -t for_cat/cat_stable
 
 cd ../../..
 scram b -j10
-cd CATTools/CatProducer/prod
+cd CATTools_KoreaBE/CatProducer/prod
 cmsRun PAT2CAT_cfg.py
 ```
 **For production**
