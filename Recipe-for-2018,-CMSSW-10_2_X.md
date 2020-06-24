@@ -28,7 +28,7 @@ git checkout -t for_cat/cat_stable
 cd ../../..
 scram b -j10
 cd CATTools/CatProducer/prod
-cmsRun PAT2CAT_cfg.py
+cmsRun PAT2CAT_cfg.py maxEvents=100
 ```
 **For production**
 ```
@@ -65,7 +65,7 @@ git checkout -t for_cat/cat_stable
 cd ../../..
 scram b -j10
 cd CATTools/CatProducer/prod
-cmsRun PAT2CAT_cfg.py
+cmsRun PAT2CAT_cfg.py maxEvents=100
 ```
 **For production**
 ```
