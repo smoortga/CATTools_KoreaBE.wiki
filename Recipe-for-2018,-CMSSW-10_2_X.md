@@ -15,8 +15,8 @@ cd -
 git cms-addpkg EgammaAnalysis/ElectronTools
 rm EgammaAnalysis/ElectronTools/data -rf
 git clone git@github.com:cms-data/EgammaAnalysis-ElectronTools.git EgammaAnalysis/ElectronTools/data
-git clone https://github.com/smoortga/CATTools_KoreaBE.git CATTools_KoreaBE
-cd CATTools_KoreaBE
+git clone https://github.com/smoortga/CATTools_KoreaBE.git CATTools
+cd CATTools
 git checkout master
 git submodule init
 git submodule update
@@ -27,7 +27,7 @@ git checkout -t for_cat/cat_stable
 
 cd ../../..
 scram b -j10
-cd CATTools_KoreaBE/CatProducer/prod
+cd CATTools/CatProducer/prod
 cmsRun PAT2CAT_cfg.py
 ```
 **For production**
@@ -52,8 +52,8 @@ cd -
 git cms-addpkg EgammaAnalysis/ElectronTools
 rm EgammaAnalysis/ElectronTools/data -rf
 git clone git@github.com:cms-data/EgammaAnalysis-ElectronTools.git EgammaAnalysis/ElectronTools/data
-git clone https://github.com/smoortga/CATTools_KoreaBE.git CATTools_KoreaBE
-cd CATTools_KoreaBE
+git clone https://github.com/smoortga/CATTools_KoreaBE.git CATTools
+cd CATTools
 git checkout master
 git submodule init
 git submodule update
@@ -64,7 +64,7 @@ git checkout -t for_cat/cat_stable
 
 cd ../../..
 scram b -j10
-cd CATTools_KoreaBE/CatProducer/prod
+cd CATTools/CatProducer/prod
 cmsRun PAT2CAT_cfg.py
 ```
 **For production**
